@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seguros Confiables, Usuarios Seguros</title>
+  <meta name="description" content="Página informativa y de prevención para usuarios de seguros.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a;          /* slate-900 */
+      --panel:#111827;       /* gray-900 */
+      --muted:#94a3b8;       /* slate-400 */
+      --text:#e5e7eb;        /* gray-200 */
+      --brand:#38bdf8;       /* sky-400 */
+      --accent:#22c55e;      /* green-500 */
+      --warning:#f59e0b;     /* amber-500 */
+      --danger:#ef4444;      /* red-500 */
+      --card:#0b1225;
+      --shadow: 0 10px 25px rgba(0,0,0,.35);
+      --radius: 1.25rem;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg, var(--bg), #0b1120);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;scroll-behavior:smooth}
+    a{color:var(--brand);text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    /* Navbar */
+    nav{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.7);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+    nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;gap:.6rem;align-items:center;font-weight:800;letter-spacing:.3px}
+    .brand .logo{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:12px;background:radial-gradient(circle at 30% 30%, var(--brand), #4ade80);box-shadow:0 8px 18px rgba(56,189,248,.35)}
+    .brand span{font-weight:800}
+    .links{display:flex;gap:1rem;flex-wrap:wrap}
+    .links a{padding:8px 12px;border-radius:10px;color:var(--text);opacity:.9}
+    .links a:hover{background:rgba(255,255,255,.06)}
+    .cta{background:var(--brand);color:#0b1120;padding:10px 14px;border-radius:12px;font-weight:700;box-shadow:0 10px 18px rgba(56,189,248,.3)}
+    .cta:hover{filter:brightness(1.1)}
+    /* Hero */
+    header.hero{padding:72px 0 36px;border-bottom:1px solid rgba(255,255,255,.06);background:
+      radial-gradient(600px 300px at 10% -20%, rgba(56,189,248,.18), transparent 60%),
+      radial-gradient(600px 300px at 90% -20%, rgba(34,197,94,.18), transparent 60%);
+    }
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+    h1{font-size:clamp(28px, 4vw, 44px);line-height:1.1;margin:0 0 12px;font-weight:800}
+    p.lead{font-size:clamp(16px, 2.2vw, 18px);color:var(--muted);margin:0 0 22px}
+    .hero-card{background:var(--card);padding:22px;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.06)}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .badge{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);color:var(--muted);background:rgba(255,255,255,.03)}
+    .stats{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap}
+    .stat{padding:14px 16px;border-radius:14px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25)}
+    .stat b{display:block;font-size:20px}
+    /* Sections */
+    section{padding:64px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    section h2{font-size:28px;margin:0 0 8px}
+    section .sub{color:var(--muted);margin:0 0 22px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:16px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .card h3{margin:0 0 6px;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .chip{display:inline-block;font-size:12px;border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:4px 8px;margin-top:8px;color:var(--muted)}
+    /* Checklist */
+    .checklist{display:grid;gap:12px;margin:14px 0 10px}
+    .item{display:flex;gap:12px;align-items:flex-start;background:#0a1225;border:1px solid rgba(255,255,255,.06);padding:12px;border-radius:12px}
+    .item input{margin-top:3px;width:18px;height:18px}
+    .item label{flex:1}
+    .controls{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border:none;border-radius:12px;font-weight:700;cursor:pointer}
+    .btn.primary{background:var(--accent);color:#04101b}
+    .btn.secondary{background:rgba(255,255,255,.08);color:var(--text);border:1px solid rgba(255,255,255,.12)}
+    .btn.warning{background:var(--warning);color:#0b1120}
+    /* Form */
+    form{display:grid;gap:12px;max-width:620px}
+    input, textarea, select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0b1225;color:var(--text)}
+    textarea{min-height:120px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    /* Footer */
+    footer{padding:36px 0;color:var(--muted);text-align:center}
+    .small{font-size:12px;color:var(--muted)}
+    /* Responsive */
+    @media (max-width: 880px){
+      .hero-grid{grid-template-columns:1fr}
+      nav .links{display:none}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container wrap">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <span>Seguros Confiables</span>
+      </div>
+      <div class="links" role="navigation" aria-label="Secciones">
+        <a href="#inicio">Inicio</a>
+        <a href="#prevencion">Prevención</a>
+        <a href="#checklist">Checklist</a>
+        <a href="#formulario">Formulario</a>
+        <a class="cta" href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Seguros Confiables, Usuarios Seguros</h1>
+        <p class="lead">Guías claras, listas de verificación y un canal de contacto para ayudar a los usuarios a entender, prevenir fraudes y usar sus pólizas con confianza.</p>
+        <div class="badges">
+          <span class="badge">Transparencia</span>
+          <span class="badge">Prevención</span>
+          <span class="badge">Servicio al cliente</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="stat-usuarios">+0</b>Usuarios informados</div>
+          <div class="stat"><b>24/7</b>Recursos disponibles</div>
+          <div class="stat"><b>100%</b>Gratis</div>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Resumen">
+        <h3 style="margin:0 0 8px;">¿Qué encuentras aquí?</h3>
+        <ul style="margin:0 0 8px 18px;color:var(--muted)">
+          <li>Conceptos clave sobre pólizas y coberturas.</li>
+          <li>Señales de alerta para evitar fraudes.</li>
+          <li>Checklist interactiva antes de radicar un reclamo.</li>
+          <li>Formulario de contacto (sin backend) para dudas.</li>
+        </ul>
+        <a class="cta" href="#prevencion" style="display:inline-block;margin-top:6px">Empezar</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="prevencion">
+      <h2>Prevención</h2>
+      <p class="sub">Buenas prácticas para que tus decisiones sean más seguras.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Conoce tu póliza</h3>
+          <p>Lee condiciones, exclusiones y deducibles. Guarda copias digitales.</p>
+          <span class="chip">Coberturas</span>
+        </article>
+        <article class="card">
+          <h3>Verifica canales</h3>
+          <p>Usa solo líneas y correos oficiales de tu aseguradora o intermediario.</p>
+          <span class="chip">Soporte oficial</span>
+        </article>
+        <article class="card">
+          <h3>Señales de fraude</h3>
+          <p>Promesas “demasiado buenas”, urgencias para pagar o brindar datos sensibles.</p>
+          <span class="chip">Alertas</span>
+        </article>
+        <article class="card">
+          <h3>Evidencia ordenada</h3>
+          <p>Fotos, facturas y reportes al día facilitan la atención del siniestro.</p>
+          <span class="chip">Documentación</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="checklist">
+      <h2>Checklist antes de reclamar</h2>
+      <p class="sub">Marca los pasos completados. Se guardan en tu navegador.</p>
+      <div class="checklist" role="list">
+        <div class="item"><input type="checkbox" id="c1"><label for="c1">Tengo el número de póliza y documento del titular.</label></div>
+        <div class="item"><input type="checkbox" id="c2"><label for="c2">Verifiqué que el evento está cubierto por mi póliza.</label></div>
+        <div class="item"><input type="checkbox" id="c3"><label for="c3">Reuní facturas, fotos y reportes necesarios.</label></div>
+        <div class="item"><input type="checkbox" id="c4"><label for="c4">Conozco el deducible y tiempos de respuesta.</label></div>
+        <div class="item"><input type="checkbox" id="c5"><label for="c5">Radicaré por un canal oficial de la aseguradora.</label></div>
+      </div>
+      <div class="controls">
+        <button class="btn primary" id="save">Guardar progreso</button>
+        <button class="btn secondary" id="clear">Limpiar</button>
+        <button class="btn warning" id="export">Exportar PDF</button>
+      </div>
+      <p class="small">Tip: comparte esta página con tus compañeros para que también la usen.</p>
+    </section>
+
+    <section id="formulario">
+      <h2>Formulario de contacto</h2>
+      <p class="sub">Este formulario funciona sin backend. Enviará un correo con “mailto:”.</p>
+      <form id="contactForm">
+        <div class="form-row">
+          <div>
+            <label for="nombre" class="small">Nombre</label>
+            <input id="nombre" name="nombre" required placeholder="Tu nombre" />
+          </div>
+          <div>
+            <label for="email" class="small">Email</label>
+            <input id="email" name="email" type="email" required placeholder="tucorreo@ejemplo.com" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="tipo" class="small">Tipo de duda</label>
+            <select id="tipo" name="tipo">
+              <option value="cobertura">Cobertura</option>
+              <option value="reclamo">Reclamo</option>
+              <option value="prevencion">Prevención</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          <div>
+            <label for="poliza" class="small">Número de póliza (opcional)</label>
+            <input id="poliza" name="poliza" placeholder="ABC-123-2025" />
+          </div>
+        </div>
+        <div>
+          <label for="mensaje" class="small">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos en qué te ayudamos"></textarea>
+        </div>
+        <button class="btn primary" type="submit">Enviar</button>
+      </form>
+      <p class="small">Si tu navegador no abre el correo, copia el texto y envíalo manualmente.</p>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <p class="sub">Proyecto académico SENA — “Seguros Confiables, Usuarios Seguros”.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Correo del equipo</h3>
+          <p><a href="mailto:equipo@ejemplo.com">equipo@ejemplo.com</a></p>
+        </article>
+        <article class="card">
+          <h3>Repositorio</h3>
+          <p>Publica en GitHub Pages para compartir la web fácilmente.</p>
+          <span class="chip">GitHub Pages</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Hecho con ❤️ para el SENA. &middot; <a href="#inicio">Volver arriba</a></p>
+      <p class="small">© 2025 Seguros Confiables</p>
+    </div>
+  </footer>
+
+  <script>
+    // Simple contador animado
+    const stat = document.getElementById('stat-usuarios');
+    let start = 0, end = 125; // cambia este número libremente
+    const step = Math.ceil(end/60);
+    const timer = setInterval(()=>{
+      start += step;
+      if(start >= end){ start = end; clearInterval(timer); }
+      stat.textContent = "+" + start;
+    }, 20);
+
+    // Checklist con localStorage + exportar a PDF usando print
+    const ids = ['c1','c2','c3','c4','c5'];
+    function saveState(){
+      const state = ids.map(id => ({id, checked: document.getElementById(id).checked}));
+      localStorage.setItem('checklist', JSON.stringify(state));
+    }
+    function loadState(){
+      try{
+        const raw = localStorage.getItem('checklist');
+        if(!raw) return;
+        const state = JSON.parse(raw);
+        state.forEach(({id, checked}) => { const el = document.getElementById(id); if(el) el.checked = !!checked; });
+      }catch(e){}
+    }
+    function clearState(){
+      localStorage.removeItem('checklist');
+      ids.forEach(id => { const el = document.getElementById(id); if(el) el.checked = false; });
+    }
+    document.getElementById('save').addEventListener('click', saveState);
+    document.getElementById('clear').addEventListener('click', clearState);
+    document.getElementById('export').addEventListener('click', ()=>{
+      window.print(); // el usuario puede "Guardar como PDF"
+    });
+    loadState();
+
+    // Formulario sin backend -> mailto
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const tipo = document.getElementById('tipo').value;
+      const poliza = document.getElementById('poliza').value.trim();
+      const mensaje = document.getElementById('mensaje').value.trim();
+      const body = encodeURIComponent(
+        `Nombre: ${nombre}\nEmail: ${email}\nTipo: ${tipo}\nPóliza: ${poliza || 'N/A'}\n\nMensaje:\n${mensaje}`
+      );
+      window.location.href = `mailto:equipo@ejemplo.com?subject=Consulta%20(${encodeURIComponent(tipo)})&body=${body}`;
+    });
+  </script>
+</body>
+</html>
